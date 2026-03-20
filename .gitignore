@@ -1,0 +1,26 @@
+# NoteFlow Frontend - Git-Ignore
+# Core Dependencies
+node_modules/
+
+# Next.js & Build
+.next/
+out/
+build/
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Runtime/Debug
+.npm
