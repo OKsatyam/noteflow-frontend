@@ -65,8 +65,8 @@ export default function LoginPage() {
       } else {
         console.log("Login succeeded — redirecting to /dashboard");
         analytics.loginCompleted("credentials");
-        router.push("/dashboard");
-        router.refresh();
+        // Hard redirect — forces full page reload so session loads correctly on Vercel
+        window.location.href = "/dashboard";
       }
     } catch (err) {
       console.log("Login encountered catch error:", err);
@@ -75,10 +75,10 @@ export default function LoginPage() {
     }
   };
 
-  const handleOAuthLogin = (provider: "google" | "github") => {
+  const handleOAuthLogin = async (provider: "google" | "github") => {
     setProviderLoading(provider);
     analytics.loginCompleted(provider);
-    signIn(provider, { callbackUrl: "/dashboard" });
+    await signIn(provider, { callbackUrl: "/dashboard", redirect: true });
   };
 
   return (
