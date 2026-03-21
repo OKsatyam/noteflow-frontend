@@ -15,8 +15,13 @@ export async function proxy(req: NextRequest) {
         return NextResponse.redirect(new URL("/onboarding", req.url));
     }
 
+    // Only redirect away from onboarding if EXPLICITLY true
+    if (token && token.isOnboarded === true && pathname.startsWith("/onboarding")) {
+        return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
+
     // Logged in + onboarded → redirect away from auth pages
-    if (token && token.isOnboarded && (pathname === "/login" || pathname === "/signup")) {
+    if (token && token.isOnboarded === true && (pathname === "/login" || pathname === "/signup")) {
         return NextResponse.redirect(new URL("/dashboard", req.url));
     }
 

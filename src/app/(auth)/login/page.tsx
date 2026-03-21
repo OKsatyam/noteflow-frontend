@@ -57,12 +57,7 @@ export default function LoginPage() {
         setIsLoading(false);
       } else {
         analytics.loginCompleted("credentials");
-        const newSession = await update();
-        if (newSession?.user?.isOnboarded) {
-          router.push("/dashboard");
-        } else {
-          router.push("/onboarding");
-        }
+        router.push("/dashboard");
         router.refresh();
       }
     } catch (err) {
