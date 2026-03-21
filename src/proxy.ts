@@ -5,14 +5,17 @@ export async function proxy(req: NextRequest) {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
     const { pathname } = req.nextUrl;
 
+    // Logged out → redirect to login
     if (!token && (pathname.startsWith("/dashboard") || pathname.startsWith("/onboarding"))) {
         return NextResponse.redirect(new URL("/login", req.url));
     }
 
-    if (token && !token.isOnboarded && pathname.startsWith("/dashboard")) {
+    // Logged in + explicitly false (not just falsy) → redirect to onboarding
+    if (token && token.isOnboarded === false && pathname.startsWith("/dashboard")) {
         return NextResponse.redirect(new URL("/onboarding", req.url));
     }
 
+    // Logged in + onboarded → redirect away from auth pages
     if (token && token.isOnboarded && (pathname === "/login" || pathname === "/signup")) {
         return NextResponse.redirect(new URL("/dashboard", req.url));
     }
