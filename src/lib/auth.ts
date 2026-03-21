@@ -2,7 +2,8 @@ import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import GitHubProvider from "next-auth/providers/github";
 import CredentialsProvider from "next-auth/providers/credentials";
-import api from "./api"; // Reusing the axios instance pointed at localhost:5000
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -23,11 +24,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
         try {
-          const response = await api.post("/api/v1/users/login", {
-            email: credentials.email,
-            password: credentials.password,
+          const response = await fetch(`${API_URL}/api/v1/users/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: credentials.email,
+              password: credentials.password,
+            }),
           });
-          const user = response.data.data;
+          const data = await response.json();
+          const user = data.data;
           if (user) {
             return {
               id: user._id,
@@ -48,27 +54,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   callbacks: {
     async signIn({ user, account, profile }) {
-      // If logging in via Credentials, backend check already happened in authorize
       if (account?.provider === "credentials") return true;
 
-      // Handle OAuth (Google/GitHub) upsert
       try {
         const payload = {
           name: user.name || profile?.name || "",
-          username: user.email?.split("@")[0], // Default username from email
+          username: user.email?.split("@")[0],
           email: user.email,
-          image: user.image || profile?.picture || profile?.avatar_url || "",
+          image: user.image || (profile as any)?.picture || (profile as any)?.avatar_url || "",
           provider: account?.provider,
         };
 
-        const res = await api.post("/api/v1/users", payload);
+        const res = await fetch(`${API_URL}/api/v1/users`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
 
-        if (res.data.success && res.data.data) {
-          // Attach DB fields to the user token for jwt callback later
-          const dbUser = res.data.data as Record<string, unknown>;
-          user.username = dbUser.username as string;
-          user.isOnboarded = dbUser.isOnboarded as boolean;
-          user.provider = dbUser.provider as string;
+        if (data.success && data.data) {
+          const dbUser = data.data as Record<string, unknown>;
+          (user as any).username = dbUser.username as string;
+          (user as any).isOnboarded = dbUser.isOnboarded as boolean;
+          (user as any).provider = dbUser.provider as string;
           return true;
         }
         return false;
