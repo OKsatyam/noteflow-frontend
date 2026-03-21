@@ -44,6 +44,7 @@ export default function LoginPage() {
 
     setIsLoading(true);
     setError("");
+    console.log("=== LOGIN FORM SUBMITTED ===");
 
     try {
       const res = await signIn("credentials", {
@@ -52,15 +53,23 @@ export default function LoginPage() {
         redirect: false,
       });
 
+      console.log("SignIn result:", JSON.stringify(res));
+      console.log("res.ok:", res?.ok);
+      console.log("res.error:", res?.error);
+      console.log("res.url:", res?.url);
+
       if (res?.error) {
+        console.log("Login failed:", res.error);
         setError("Invalid email or password.");
         setIsLoading(false);
       } else {
+        console.log("Login succeeded — redirecting to /dashboard");
         analytics.loginCompleted("credentials");
         router.push("/dashboard");
         router.refresh();
       }
     } catch (err) {
+      console.log("Login encountered catch error:", err);
       setError("An unexpected error occurred.");
       setIsLoading(false);
     }

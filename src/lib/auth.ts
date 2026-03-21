@@ -22,6 +22,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
+        console.log("=== AUTHORIZE CALLED ===");
+        console.log("Email:", credentials?.email);
         if (!credentials?.email || !credentials?.password) return null;
         try {
           const response = await fetch(`${API_URL}/api/v1/users/login`, {
@@ -33,8 +35,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             }),
           });
           const data = await response.json();
+          console.log("Login API response:", JSON.stringify(data));
           const user = data.data;
           if (user) {
+            console.log("User found:", JSON.stringify({
+              id: user._id,
+              username: user.username,
+              isOnboarded: user.isOnboarded,
+              provider: user.provider
+            }));
             return {
               id: user._id,
               name: user.name,
@@ -44,6 +53,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               provider: user.provider,
             };
           }
+          console.log("No user found — returning null");
           return null;
         } catch (error) {
           console.error("Credentials login error:", error);
@@ -86,20 +96,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
     },
     async jwt({ token, user, account }) {
+      console.log("=== JWT CALLBACK ===");
+      console.log("User received:", JSON.stringify(user));
+      console.log("Token before:", JSON.stringify(token));
       if (user) {
         token.id = user.id;
         token.username = (user as any).username;
         token.isOnboarded = (user as any).isOnboarded;
         token.provider = account?.provider ?? (user as any).provider;
+        console.log("isOnboarded set to:", token.isOnboarded);
+        console.log("typeof isOnboarded:", typeof token.isOnboarded);
       }
+      console.log("Token after:", JSON.stringify(token));
       return token;
     },
     async session({ session, token }) {
+      console.log("=== SESSION CALLBACK ===");
+      console.log("Token received:", JSON.stringify(token));
+      console.log("isOnboarded in token:", token.isOnboarded);
       if (session.user) {
         (session.user as any).id = token.id;
         (session.user as any).username = token.username;
         (session.user as any).isOnboarded = token.isOnboarded;
         (session.user as any).provider = token.provider;
+        console.log("Session user isOnboarded set to:", (session.user as any).isOnboarded);
       }
       return session;
     },
