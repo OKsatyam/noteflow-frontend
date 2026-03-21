@@ -13,6 +13,8 @@ interface EditorTopBarProps {
   title: string
   onTitleChange: (val: string) => void
   folderName?: string
+  username: string
+  slug: string
   saveStatus: SaveStatus
   isPublished: boolean
   isPublishing: boolean
@@ -23,6 +25,8 @@ export function EditorTopBar({
   title,
   onTitleChange,
   folderName,
+  username,
+  slug,
   saveStatus,
   isPublished,
   isPublishing,
@@ -71,6 +75,23 @@ export function EditorTopBar({
           {saveStatus === 'saved' && <span className="text-green-400">Saved ✓</span>}
           {saveStatus === 'error' && <span className="text-red-400">Failed to save</span>}
         </div>
+
+        {isPublished && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              const url = `${window.location.origin}/${username}/${slug}`
+              navigator.clipboard.writeText(url)
+              // Optionally you could add toast here, but we don't have it imported.
+              // We'll trust the brower's silent copy for now or import sonner toast.
+              import('sonner').then((mod) => mod.toast.success('Public link copied!'))
+            }}
+            className="h-7 text-xs px-3 border-white/10 hover:bg-white/5 text-gray-300"
+          >
+            Copy Link
+          </Button>
+        )}
 
         <Button
           size="sm"

@@ -111,6 +111,7 @@ export default function EditorPageRoute() {
     <TiptapEditor
       pageId={pageId}
       username={username!}
+      slug={page.slug}
       initialTitle={page.title || "Untitled"}
       initialContent={page.content}
       folderName={folderName}

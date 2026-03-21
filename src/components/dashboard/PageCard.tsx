@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { formatDistanceToNow } from "date-fns";
-import { FileText, MoreHorizontal, Folder } from "lucide-react";
+import { FileText, MoreHorizontal, Folder, Link2 } from "lucide-react";
 import { Page } from "@/hooks/usePages";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,12 +13,13 @@ import {
 
 interface PageCardProps {
   page: Page;
+  username: string;
   folderName?: string;
   onDelete: (id: string) => void;
   index: number;
 }
 
-export default function PageCard({ page, folderName, onDelete, index }: PageCardProps) {
+export default function PageCard({ page, username, folderName, onDelete, index }: PageCardProps) {
   const router = useRouter();
 
   return (
@@ -63,6 +65,19 @@ export default function PageCard({ page, folderName, onDelete, index }: PageCard
               >
                 Move to folder
               </DropdownMenuItem>
+              {page.status === "published" && (
+                <DropdownMenuItem
+                  className="hover:bg-[rgba(255,255,255,0.06)] focus:bg-[rgba(255,255,255,0.06)] cursor-pointer text-purple-400"
+                  onClick={() => {
+                    const url = `${window.location.origin}/${username}/${page.slug}`;
+                    navigator.clipboard.writeText(url);
+                    toast.success("Public link copied!");
+                  }}
+                >
+                  <Link2 className="w-4 h-4 mr-2" />
+                  Copy public link
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem
                 className="text-red-400 hover:bg-red-500/10 focus:bg-red-500/10 hover:text-red-400 focus:text-red-400 cursor-pointer"
                 onClick={() => onDelete(page._id)}

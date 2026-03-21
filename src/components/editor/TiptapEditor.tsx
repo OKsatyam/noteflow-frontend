@@ -65,6 +65,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
 export interface TiptapEditorProps {
   pageId: string
   username: string
+  slug: string
   initialTitle: string
   initialContent: any
   initialCoverImage?: string
@@ -77,6 +78,7 @@ export interface TiptapEditorProps {
 export default function TiptapEditor({
   pageId,
   username,
+  slug,
   initialTitle,
   initialContent,
   initialCoverImage,
@@ -350,6 +352,8 @@ export default function TiptapEditor({
           title={title}
           onTitleChange={setTitle}
           folderName={folderName}
+          username={username}
+          slug={slug}
           saveStatus={saveStatus}
           isPublished={isPublished}
           isPublishing={isPublishing}

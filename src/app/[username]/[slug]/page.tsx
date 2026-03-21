@@ -64,9 +64,10 @@ async function fetchPublicPage(username: string, slug: string): Promise<PageData
 export async function generateMetadata({
   params,
 }: {
-  params: { username: string; slug: string }
+  params: Promise<{ username: string; slug: string }>
 }): Promise<Metadata> {
-  const page = await fetchPublicPage(params.username, params.slug)
+  const { username, slug } = await params
+  const page = await fetchPublicPage(username, slug)
   if (!page) {
     return { title: 'Page Not Found | NoteFlow' }
   }
@@ -75,13 +76,13 @@ export async function generateMetadata({
     : `Read ${page.title} on NoteFlow`
 
   return {
-    title: `${page.title} by @${params.username} | NoteFlow`,
+    title: `${page.title} by @${username} | NoteFlow`,
     description,
     openGraph: {
       title: page.title,
       description,
       type: 'article',
-      authors: [params.username],
+      authors: [username],
       images: page.coverImage ? [page.coverImage] : [],
     },
     twitter: {
@@ -96,9 +97,10 @@ export async function generateMetadata({
 export default async function PublicPage({
   params,
 }: {
-  params: { username: string; slug: string }
+  params: Promise<{ username: string; slug: string }>
 }) {
-  const page = await fetchPublicPage(params.username, params.slug)
+  const { username, slug } = await params
+  const page = await fetchPublicPage(username, slug)
 
   if (!page) {
     notFound()
@@ -169,7 +171,7 @@ export default async function PublicPage({
     <PublicPageClient
       page={page}
       html={html}
-      username={params.username}
+      username={username}
       publishedDate={publishedDate}
       readingTime={readingTime}
     />

@@ -118,6 +118,7 @@ export default function DashboardPage() {
                     <PageCard
                       key={page._id}
                       page={page}
+                      username={username!}
                       folderName={folder?.name}
                       onDelete={handleDeletePage}
                       index={index}
@@ -139,6 +140,7 @@ export default function DashboardPage() {
                     <PageCard
                       key={page._id}
                       page={page}
+                      username={username!}
                       folderName={folder?.name}
                       onDelete={handleDeletePage}
                       index={index}
