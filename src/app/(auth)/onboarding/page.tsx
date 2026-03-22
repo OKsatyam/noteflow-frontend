@@ -182,7 +182,7 @@ export default function OnboardingPage() {
         </div>
       )}
 
-      <div className="relative overflow-hidden min-h-[350px]">
+      <div className="relative overflow-hidden min-h-[500px]">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           {/* ===== STEP 1: USERNAME ===== */}
           {step === 1 && (
@@ -254,7 +254,7 @@ export default function OnboardingPage() {
               animate="center"
               exit="exit"
               transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
-              className="absolute inset-0 flex flex-col gap-6"
+              className="absolute inset-0 flex flex-col gap-4 overflow-y-auto pb-4"
             >
               <div>
                 <h2 className="text-2xl font-bold tracking-tight mb-2">Almost there!</h2>
@@ -384,7 +384,7 @@ export default function OnboardingPage() {
                 className="w-full pt-4"
               >
                 <Button
-                  onClick={() => router.push("/dashboard")}
+                  onClick={() => { window.location.href = "/dashboard"; }}
                   className="w-full bg-purple-600 hover:bg-purple-700 text-white transition-all"
                 >
                   Go to Dashboard <ArrowRight className="ml-2 h-4 w-4" />
