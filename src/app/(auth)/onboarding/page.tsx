@@ -182,7 +182,7 @@ export default function OnboardingPage() {
         </div>
       )}
 
-      <div className="relative overflow-hidden min-h-[500px]">
+      <div className="relative w-full">
         <AnimatePresence initial={false} custom={direction} mode="wait">
           {/* ===== STEP 1: USERNAME ===== */}
           {step === 1 && (
@@ -194,7 +194,7 @@ export default function OnboardingPage() {
               animate="center"
               exit="exit"
               transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
-              className="absolute inset-0 flex flex-col gap-6"
+              className="flex flex-col gap-5 w-full"
             >
               <div>
                 <h2 className="text-2xl font-bold tracking-tight mb-2">Pick a username</h2>
@@ -254,7 +254,7 @@ export default function OnboardingPage() {
               animate="center"
               exit="exit"
               transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
-              className="absolute inset-0 flex flex-col gap-4 overflow-y-auto pb-4"
+              className="flex flex-col gap-5 w-full"
             >
               <div>
                 <h2 className="text-2xl font-bold tracking-tight mb-2">Almost there!</h2>
@@ -263,10 +263,10 @@ export default function OnboardingPage() {
 
               <div className="space-y-4">
                 {/* Avatar upload */}
-                <div className="flex flex-col items-center gap-3">
+                <div className="flex flex-col items-center gap-2">
                   <div
                     onClick={() => avatarInputRef.current?.click()}
-                    className="w-20 h-20 rounded-full border-2 border-dashed border-white/20 hover:border-purple-500/50 cursor-pointer transition-colors flex items-center justify-center overflow-hidden relative"
+                    className="w-16 h-16 rounded-full border-2 border-dashed border-white/20 hover:border-purple-500/50 cursor-pointer transition-colors flex items-center justify-center overflow-hidden relative"
                     title="Click to upload profile photo"
                   >
                     {avatarPreview ? (
@@ -347,7 +347,7 @@ export default function OnboardingPage() {
               animate="center"
               exit="exit"
               transition={{ x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }}
-              className="absolute inset-0 flex flex-col items-center justify-center text-center gap-6"
+              className="flex flex-col items-center justify-center text-center gap-6 w-full py-4"
             >
               <motion.div
                 initial={{ scale: 0.5, opacity: 0 }}

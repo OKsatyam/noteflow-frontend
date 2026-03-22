@@ -54,7 +54,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         Right Side: Auth Forms 
         Takes full width on mobile, 50%/40% on larger screens
       */}
-      <div className="w-full md:w-1/2 lg:w-[40%] flex flex-col justify-center items-center p-6 sm:p-12 relative z-10 bg-[#080808]">
+      <div className="w-full md:w-1/2 lg:w-[40%] flex flex-col justify-center items-center p-6 sm:p-12 relative z-10 bg-[#080808] overflow-hidden max-w-full">
         {/* Mobile Logo Only */}
         <div className="md:hidden flex items-center justify-center gap-2 mb-10">
           <Leaf className="w-6 h-6 text-purple-400" />
